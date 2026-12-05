@@ -14,7 +14,7 @@ const datos = {
     "¡Acompáñame a celebrar mis quince años!",
 
   // Fecha y hora de ejemplo. El -05:00 corresponde a Perú.
-  inicio: "2026-12-22T20:30:00-05:00",
+  inicio: "2026-12-23T20:30:00-05:00",
 
  ceremonia: {
   hora: "8:30 p. m.",
