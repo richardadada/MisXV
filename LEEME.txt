@@ -1,0 +1,40 @@
+MIS XV · INVITACIÓN VERTICAL
+
+ABRIR EN VISUAL STUDIO CODE
+1. Extrae el ZIP en una carpeta.
+2. En Visual Studio Code elige Archivo > Abrir carpeta y selecciona Mis-XV.
+3. Desde el Explorador de archivos, abre index.html con tu navegador.
+4. Después de cada cambio, guarda en el editor con Ctrl + S y actualiza el navegador con F5.
+
+PERSONALIZAR
+En datos.js están el nombre, el mensaje, los padres y los datos de la fiesta.
+Valentina, los horarios y la fecha son ejemplos. Al terminar, cambia
+mostrarNotaDeMuestra a false para quitar el aviso de muestra y el botón de prueba.
+
+El campo inicio controla el calendario y la cuenta regresiva. Escribe la fecha y
+la hora en el formato 2027-03-20T17:30:00-05:00. El sufijo -05:00 corresponde
+a Perú. La fecha que aparece en la tarjeta es la del lugar de la fiesta.
+Las horas que se muestran para cada sede se editan en ceremonia y recepcion.
+
+En cada sede puedes pegar un enlace en mapa o escribir la direccion completa.
+Si solo escribes la dirección, el botón la buscará en Google Maps.
+Puedes dejar en blanco los campos que no usarás. Para omitir una sede,
+deja sus cuatro datos vacíos. Para omitir los nombres de los padres, usa [].
+
+En recursos están las cinco fotos JPG de referencia, las botas del apartado
+de vestimenta y el vals instrumental de muestra. Sustituye las fotos y el audio
+por los tuyos conservando sus nombres. Los fotogramas proceden del video de
+@innovabyyaz que compartiste. Usa estilos.css para cambiar los colores.
+El orden de las secciones está en index.html.
+
+CONFIRMACIÓN
+Completa whatsapp en datos.js con el código de país y el número que recibirá
+la confirmación. Para Perú se usa 51 seguido de los nueve dígitos del celular.
+La persona invitada pulsa «Confirmar por WhatsApp», revisa el mensaje y toca
+«Enviar» en WhatsApp. Mientras el número esté vacío y la muestra esté activa,
+puedes desplegar el mensaje de ejemplo y comprobar su texto.
+
+PARA COMPARTIR
+En tu computadora puedes probar todo el diseño al abrir index.html. Para enviar
+un enlace a tus invitados, publica los archivos de Mis-XV en un alojamiento
+de sitios web estáticos, manteniendo la carpeta recursos junto a index.html.

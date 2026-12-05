@@ -1,0 +1,737 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#bcd3e3">
+  <title>Mis XV · Kiara</title>
+
+  <link rel="stylesheet" href="estilos.css">
+  <script src="datos.js" defer></script>
+  <script src="invitacion.js" defer></script>
+
+  <style>
+    :root {
+      --perlas: url("recursos/fondo-familia.jpeg");
+      --farol: url("recursos/fondo-farol.jpeg");
+      --cielo-xv:
+        radial-gradient(ellipse at 18% 14%, #f4faff, transparent 48%),
+        radial-gradient(ellipse at 86% 86%, #88abc4, transparent 52%),
+        linear-gradient(135deg, #abc9dc, #e7eff2 55%, #b5cede);
+    }
+
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body { margin: 0; }
+
+    /* Sobre de entrada */
+
+    .entrada-xv {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      min-height: 100vh;
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      padding: 24px 12px;
+      color: #233e59;
+      text-align: center;
+      background: var(--cielo-xv);
+    }
+
+    .papel-xv {
+      width: min(92vw, 440px);
+      aspect-ratio: 3 / 4;
+      display: grid;
+      align-content: center;
+      justify-items: center;
+      gap: clamp(10px, 2.4vh, 20px);
+      padding: 48px clamp(32px, 8vw, 60px);
+      border: 1px solid #c4ad81;
+      border-radius: 5px;
+      background: #f7f2e8 var(--perlas) center / cover no-repeat;
+      box-shadow: 0 18px 55px #24465e38;
+    }
+
+    .papel-xv p {
+      margin: 0;
+      color: #64503a;
+      font: 600 .72rem/1.4 system-ui, sans-serif;
+      text-transform: uppercase;
+      letter-spacing: .2em;
+    }
+
+    .papel-xv h1 {
+      margin: 0;
+      max-width: 13ch;
+      color: #233e59;
+      font: italic 400 clamp(2.1rem, 6.5vw, 3.1rem)/1.03 Georgia, serif;
+      text-transform: none;
+      letter-spacing: -.04em;
+      overflow-wrap: anywhere;
+      text-wrap: balance;
+    }
+
+    .abrir-xv {
+      display: grid;
+      justify-items: center;
+      gap: 20px;
+      width: min(100%, 280px);
+      margin-top: 12px;
+      color: inherit;
+      text-decoration: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .abrir-xv:focus-visible, .cerrar-xv:focus-visible {
+      outline: 3px solid #2d6b93;
+      outline-offset: 5px;
+    }
+
+    .correo-xv {
+      display: block;
+      position: relative;
+      isolation: isolate;
+      width: 100%;
+      aspect-ratio: 1.65;
+      perspective: 900px;
+      border-radius: 3px;
+      background: #284c69;
+      box-shadow: 0 13px 22px -10px #17344890;
+    }
+
+    .hojita-xv, .bolsillo-xv, .solapa-xv {
+      position: absolute;
+      inset: 0;
+    }
+
+    .hojita-xv {
+      z-index: 1;
+      inset: 5%;
+      padding-top: 8%;
+      background: #fff8ec;
+      outline: 1px solid #c8aa75;
+      outline-offset: -6px;
+      font: italic clamp(1.2rem, 4vw, 1.7rem) Georgia, serif;
+      transition: transform .55s .2s ease-out;
+    }
+
+    .bolsillo-xv {
+      z-index: 2;
+      background: linear-gradient(35deg, #365d7b, #7296ae);
+      clip-path: polygon(0 0, 50% 52%, 100% 0, 100% 100%, 0 100%);
+    }
+
+    .bolsillo-xv::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(35deg, #416781, #83a4bb);
+      clip-path: polygon(0 100%, 50% 45%, 100% 100%);
+    }
+
+    .solapa-xv {
+      z-index: 3;
+      background: linear-gradient(165deg, #a3bfd2, #547c98 65%, #456a87);
+      clip-path: polygon(0 0, 100% 0, 50% 58%);
+      transform-origin: center top;
+      transition: transform .55s ease, z-index 0s .27s;
+    }
+
+    .sello-xv {
+      position: absolute;
+      z-index: 4;
+      left: 50%;
+      top: 52%;
+      transform: translate(-50%, -50%) rotate(-8deg);
+      display: grid;
+      place-items: center;
+      width: clamp(42px, 10vw, 56px);
+      aspect-ratio: 1;
+      border: 2px solid #aa824d;
+      border-radius: 48% 53% 47% 51%;
+      background: linear-gradient(125deg, #f9dfa0, #c5a066, #f2d7a1);
+      box-shadow: inset 0 0 0 2px #f5deb0, 0 2px 5px #18314866;
+      color: #604323;
+      font: 1.15rem Georgia, serif;
+      transition: opacity .18s;
+    }
+
+    .etiqueta-xv, .cerrar-xv {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: auto;
+      height: auto;
+      min-height: 44px;
+      padding: 9px 22px;
+      border: 1px solid #b6a07a;
+      border-radius: 30px;
+      background: #294b67;
+      color: #fff9ed;
+      font: 1rem Georgia, serif;
+      cursor: pointer;
+    }
+
+    .abrir-xv:hover .etiqueta-xv, .cerrar-xv:hover { background: #365e7d; }
+    .abriendo .solapa-xv { z-index: 0; transform: rotateX(176deg); }
+    .abriendo .sello-xv { opacity: 0; }
+    .abriendo .hojita-xv { transform: translateY(-43%); }
+
+    /* Alas azules tomadas de la imagen de perlas */
+
+    .mariposa-xv {
+      display: block;
+      position: relative;
+      width: 100%;
+      aspect-ratio: 336 / 280;
+      filter: drop-shadow(0 4px 4px #223c5359);
+    }
+
+    .mariposa-xv::before, .mariposa-xv::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        var(--perlas) left top / 323.2143% auto no-repeat,
+        linear-gradient(135deg, #345e8c, #a2d4ed 48%, #447aa4);
+      transform-origin: 54% 57%;
+      animation: ala-xv .56s ease-in-out infinite alternate;
+    }
+
+    .mariposa-xv::before {
+      --giro-ala: 44deg;
+      clip-path: polygon(
+        54% 53%, 45% 47%, 34% 40%, 23% 36%, 15% 34%, 8% 34%,
+        4% 36%, 6% 42%, 16% 54%, 22% 63%, 28% 69%, 30% 70%,
+        36% 67%, 33% 76%, 34% 82%, 38% 87%, 43% 92%, 48% 97%,
+        51% 94%, 54% 95%, 58% 92%, 60% 88%, 60% 83%, 56% 59%
+      );
+    }
+
+    .mariposa-xv::after {
+      --giro-ala: -42deg;
+      clip-path: polygon(
+        49% 50%, 52% 48%, 54% 51%, 56% 42%, 63% 25%, 69% 15%,
+        75% 10%, 80% 8%, 84% 9%, 86% 14%, 85% 26%, 86% 37%,
+        86% 45%, 83% 48%, 77% 51%, 84% 53%, 88% 59%, 89% 66%,
+        87% 70%, 88% 73%, 86% 77%, 87% 79%, 95% 86%, 93% 86%,
+        85% 81%, 80% 84%, 75% 84%, 69% 80%, 58% 64%, 63% 76%,
+        62% 77%, 54% 63%, 50% 57%
+      );
+    }
+
+    @keyframes ala-xv {
+      from { transform: perspective(450px) rotateY(0deg); }
+      to   { transform: perspective(450px) rotateY(var(--giro-ala)); }
+    }
+
+    /* Mariposas del sobre cerrado */
+
+    .guardiana-xv {
+      position: absolute;
+      z-index: 2;
+      width: clamp(118px, 18vw, 225px);
+      pointer-events: none;
+      animation: flotar-xv 5s ease-in-out infinite alternate;
+    }
+
+    .izquierda-xv {
+      top: 8%;
+      left: max(-26px, calc(50% - 470px));
+    }
+
+    .derecha-xv {
+      bottom: 5%;
+      right: max(-24px, calc(50% - 470px));
+      animation-delay: -3s;
+    }
+
+    .derecha-xv .mariposa-xv { transform: scaleX(-1); }
+
+    @keyframes flotar-xv {
+      from { transform: translateY(0) rotate(-9deg); }
+      to   { transform: translateY(-18px) rotate(6deg); }
+    }
+
+    /* Mariposas que salen del sello al abrirlo */
+
+    .vuelo-xv {
+      position: absolute;
+      z-index: 6;
+      left: 50%;
+      top: 49%;
+      width: clamp(132px, 20vw, 245px);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .vuelo-a { --x: -44vw; --y: -38vh; --r: -28deg; --espera: 0s; }
+    .vuelo-b { --x:  43vw; --y: -46vh; --r:  21deg; --espera: .10s; }
+    .vuelo-c { --x: -34vw; --y: -57vh; --r:  12deg; --espera: .20s; }
+    .vuelo-d { --x:  48vw; --y: -17vh; --r:  38deg; --espera: .27s; }
+
+    .abriendo .vuelo-xv {
+      visibility: visible;
+      animation: salir-xv 1.55s ease-out var(--espera) both;
+    }
+
+    @keyframes salir-xv {
+      0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(.18);
+      }
+      14% { opacity: 1; }
+      60% {
+        opacity: 1;
+        transform: translate(-50%, -50%)
+          translate(calc(var(--x) * .52), calc(var(--y) * .77))
+          rotate(var(--r)) scale(1);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(-50%, -50%)
+          translate(var(--x), var(--y)) rotate(var(--r)) scale(1.12);
+      }
+    }
+
+    /* Interior de la invitación */
+
+    #invitacion {
+      position: relative;
+      isolation: isolate;
+      min-height: 100vh;
+      color: #28465e;
+      --vino: #365e7b;
+      --vino-oscuro: #24465e;
+    }
+
+    #invitacion::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background: var(--cielo-xv);
+      pointer-events: none;
+    }
+
+    #invitacion .invitacion {
+      width: min(100%, 512px);
+      margin: 0 auto;
+      background: transparent;
+      box-shadow: 0 12px 48px #284b662b;
+    }
+
+    .barra-xv {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      padding: 6px 12px;
+      text-align: center;
+      background: #edf4f8;
+      border-bottom: 1px solid #b5c6d0;
+    }
+
+    #invitacion .sede, #invitacion .regalos,
+    #invitacion .bienvenida, #invitacion .fecha {
+      background: transparent;
+    }
+
+    #invitacion .fecha-larga, #invitacion .musica button { color: #28465e; }
+
+    #invitacion .musica .play, #invitacion .elegido {
+      background: #365e7b;
+      color: #fffaf1;
+    }
+
+    #invitacion .cuenta { color: #fffaf1; }
+
+    #invitacion .mapa {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 9px 20px;
+      border-radius: 24px;
+      color: #fffaf1;
+      background: #305672;
+      text-decoration: none;
+    }
+
+    /* Fotos enmarcadas con el fondo del farol */
+
+    .marco-farol {
+      aspect-ratio: 2 / 3;
+      display: grid;
+      align-content: center;
+      justify-items: center;
+      gap: clamp(10px, 3vw, 20px);
+      padding: clamp(46px, 13vw, 78px) 18%;
+      text-align: center;
+      color: #29445e;
+      background: #f7ead8 var(--farol) center / cover no-repeat;
+    }
+
+    .marco-farol h1, .marco-farol h2 {
+      margin: 0;
+      font-size: clamp(2.1rem, 8vw, 3.4rem);
+      line-height: 1.05;
+      text-shadow: none;
+    }
+
+    .marco-farol .nombre {
+      margin: 0;
+      font-size: clamp(1.35rem, 5.5vw, 2.1rem);
+    }
+
+    .foto-enmarcada {
+      display: block;
+      width: min(100%, 275px);
+      height: auto;
+      border: 2px solid #b7955c;
+      border-radius: 14px;
+      background: #fff8ed;
+      box-shadow: 0 5px 14px #573d243b;
+    }
+
+    #familia {
+      display: grid;
+      align-content: center;
+      aspect-ratio: 3 / 4;
+      padding: 12% 18%;
+      color: #29445e;
+      background: #f6efe5 var(--perlas) center / cover no-repeat;
+    }
+
+    /* Mariposas que vuelan mientras la tarjeta está abierta */
+
+    .cielo-interior {
+      position: fixed;
+      inset: max(58px, calc(56px + env(safe-area-inset-top))) 0 0;
+      z-index: 3;
+      overflow: hidden;
+      pointer-events: none;
+      --pasillo: min(36vw, 212px);
+      --tamano: clamp(90px, 25vw, 148px);
+    }
+
+    .viajera {
+      position: absolute;
+      left: var(--x);
+      bottom: calc(0px - var(--tamano));
+      width: var(--tamano);
+      animation: cruzar-xv var(--tiempo) ease-in-out var(--inicio) infinite;
+    }
+
+    .viajera:nth-child(odd) {
+      --x: calc(50% - var(--pasillo));
+      --onda: 20px;
+      --giro: -14deg;
+    }
+
+    .viajera:nth-child(even) {
+      --x: calc(50% + var(--pasillo));
+      --onda: -20px;
+      --giro: 16deg;
+    }
+
+    .viajera:nth-child(even) .mariposa-xv { transform: scaleX(-1); }
+
+    .viajera:nth-child(1) { --tiempo: 10s; --inicio: -3s;  --reposo: 72%; }
+    .viajera:nth-child(2) { --tiempo: 12s; --inicio: -8s;  --reposo: 55%; }
+    .viajera:nth-child(3) { --tiempo: 13s; --inicio: -10s; --reposo: 24%; }
+    .viajera:nth-child(4) { --tiempo: 11s; --inicio: -2s;  --reposo: 9%; }
+
+    .viajera:nth-child(5), .viajera:nth-child(6) { display: none; }
+
+    .viajera .mariposa-xv::before, .viajera .mariposa-xv::after {
+      animation-delay: var(--inicio);
+    }
+
+    @keyframes cruzar-xv {
+      0% {
+        opacity: 0;
+        transform: translate(-50%, 0) rotate(-6deg);
+      }
+      12% { opacity: .95; }
+      50% {
+        transform: translate(calc(-50% + var(--onda)), -56vh) rotate(var(--giro));
+      }
+      85% { opacity: .95; }
+      100% {
+        opacity: 0;
+        transform: translate(-50%, calc(-100vh - var(--tamano))) rotate(7deg);
+      }
+    }
+
+    @media (min-width: 800px) {
+      .viajera:nth-child(5), .viajera:nth-child(6) {
+        display: block;
+        --tamano: clamp(140px, 16vw, 220px);
+      }
+
+      .viajera:nth-child(5) {
+        --x: 10%; --tiempo: 15s; --inicio: -6s; --reposo: 38%;
+      }
+
+      .viajera:nth-child(6) {
+        --x: 90%; --tiempo: 14s; --inicio: -9s; --reposo: 62%;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .guardiana-xv, .mariposa-xv::before, .mariposa-xv::after,
+      .abriendo .vuelo-xv { animation: none; }
+
+      .solapa-xv, .hojita-xv, .sello-xv { transition: none; }
+
+      .viajera {
+        animation: none;
+        bottom: var(--reposo);
+        transform: translateX(-50%);
+        opacity: .85;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="entrada-xv" id="entrada-xv">
+    <span class="guardiana-xv izquierda-xv" aria-hidden="true">
+      <i class="mariposa-xv"></i>
+    </span>
+    <span class="guardiana-xv derecha-xv" aria-hidden="true">
+      <i class="mariposa-xv"></i>
+    </span>
+
+    <div class="papel-xv">
+      <p>Mis quince años</p>
+      <h1 id="nombre-sobre">Kiara</h1>
+
+      <a class="abrir-xv" id="abrir-xv" href="#invitacion">
+        <span class="correo-xv" aria-hidden="true">
+          <span class="hojita-xv">Sean bienvenidos a mi fiesta de 15 años</span>
+          <span class="bolsillo-xv"></span>
+          <span class="solapa-xv"></span>
+          <span class="sello-xv">XV</span>
+
+          <span class="vuelo-xv vuelo-a"><i class="mariposa-xv"></i></span>
+          <span class="vuelo-xv vuelo-b"><i class="mariposa-xv"></i></span>
+          <span class="vuelo-xv vuelo-c"><i class="mariposa-xv"></i></span>
+          <span class="vuelo-xv vuelo-d"><i class="mariposa-xv"></i></span>
+        </span>
+
+        <span class="etiqueta-xv">Abrir invitación</span>
+      </a>
+    </div>
+  </main>
+
+  <div id="invitacion" hidden>
+    <div class="barra-xv">
+      <button class="cerrar-xv" id="cerrar-xv" type="button">
+        × Cerrar invitación
+      </button>
+    </div>
+
+    <div class="cielo-interior" aria-hidden="true">
+      <span class="viajera"><i class="mariposa-xv"></i></span>
+      <span class="viajera"><i class="mariposa-xv"></i></span>
+      <span class="viajera"><i class="mariposa-xv"></i></span>
+      <span class="viajera"><i class="mariposa-xv"></i></span>
+      <span class="viajera"><i class="mariposa-xv"></i></span>
+      <span class="viajera"><i class="mariposa-xv"></i></span>
+    </div>
+
+    <main class="invitacion">
+      <header class="marco-farol">
+        <h1>Mis XV</h1>
+        <p class="nombre" id="nombre" hidden></p>
+        <img class="foto-enmarcada" src="recursos/portada.jpg"
+             alt="Foto de portada de Kiara" width="514" height="696">
+      </header>
+
+      <section class="bienvenida bloque" aria-label="Bienvenida">
+        <div class="musica">
+          <p class="cancion">Dale play a mi canción favorita</p>
+
+          <audio id="audio" src="recursos/musica.mp3" preload="metadata"></audio>
+
+          <div class="controles">
+            <button id="reiniciar" type="button"
+                    aria-label="Volver al inicio de la canción" title="Volver al inicio">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 5v6h6M4.7 10.5a8 8 0 1 1 .4 6"/>
+              </svg>
+            </button>
+
+            <button class="play" id="reproducir" type="button"
+                    aria-label="Reproducir canción" title="Reproducir canción">
+              <svg id="icono-play" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M8 4.7 20 12 8 19.3Z"/>
+              </svg>
+              <svg id="icono-pausa" viewBox="0 0 24 24" aria-hidden="true" hidden>
+                <path d="M6.5 5h4v14h-4zM14 5h4v14h-4z"/>
+              </svg>
+            </button>
+
+            <button id="silencio" type="button" aria-label="Silenciar canción"
+                    aria-pressed="false" title="Silenciar canción">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3 9h4l5-4v14l-5-4H3z"/>
+                <path id="ondas" d="M15 8c3 2 3 6 0 8m3-11c5 4 5 10 0 14"/>
+                <path id="cruz" d="m16 9 5 6m0-6-5 6" hidden/>
+              </svg>
+            </button>
+          </div>
+
+          <p class="aviso" id="aviso-audio" role="status"></p>
+        </div>
+        <p class="mensaje" id="mensaje"></p>
+      </section>
+
+      <section class="fecha bloque" id="fecha" aria-label="Fecha de la fiesta" hidden>
+        <div class="hoja" id="hoja">
+          <span class="lazo" aria-hidden="true">✦</span>
+          <p class="mes" id="mes"></p>
+          <div class="calendario" id="calendario" aria-hidden="true"></div>
+        </div>
+        <p class="fecha-larga" id="fecha-larga"></p>
+      </section>
+
+      <section class="escena cuenta" id="cuenta" aria-labelledby="faltan" hidden>
+        <h2 id="faltan">Faltan</h2>
+        <div class="reloj" id="reloj" role="timer" aria-live="off">
+          <div><b id="dias">00</b><span>Días</span></div>
+          <div><b id="horas">00</b><span>Horas</span></div>
+          <div><b id="minutos">00</b><span>Minutos</span></div>
+          <div><b id="segundos">00</b><span>Segundos</span></div>
+        </div>
+      </section>
+
+      <section id="familia" class="bloque familia" aria-labelledby="familia-titulo" hidden>
+        <h2 id="familia-titulo">Con la bendición de mis padres</h2>
+        <div class="adorno" aria-hidden="true">✧</div>
+        <p class="firma" id="padres"></p>
+      </section>
+
+      <section class="ceremonia" id="ceremonia" aria-labelledby="ceremonia-titulo" hidden>
+        <div class="marco-farol">
+          <h2 id="ceremonia-titulo">Ceremonia</h2>
+          <img class="foto-enmarcada" src="recursos/ceremonia.jpg"
+               alt="Foto de Kiara para la ceremonia"
+               width="512" height="744" loading="lazy">
+        </div>
+
+        <div class="bloque sede">
+          <p class="hora" id="ceremonia-hora"></p>
+          <p class="local" id="ceremonia-lugar"></p>
+          <p id="ceremonia-direccion"></p>
+          <a class="mapa" id="ceremonia-mapa" target="_blank"
+             rel="noopener noreferrer" hidden>Ver ubicación</a>
+        </div>
+      </section>
+
+      <section class="marco-farol" aria-labelledby="esperamos-titulo">
+        <h2 id="esperamos-titulo">¡Te esperamos!</h2>
+        <img class="foto-enmarcada" src="recursos/recepcion.jpg"
+             alt="Foto de Kiara" width="512" height="363" loading="lazy">
+      </section>
+
+      <section class="bloque regalos" id="regalos" aria-labelledby="regalos-titulo" hidden>
+        <h2 id="regalos-titulo">
+          Regalos
+          <img class="bota-regalos" src="recursos/botas.jpg" alt=""
+               width="233" height="194" loading="lazy">
+        </h2>
+        <p class="parrafo" id="regalos-texto"></p>
+        <div class="sobre" aria-hidden="true"><i>♥</i></div>
+        <a class="mapa" id="lista-regalos" target="_blank"
+           rel="noopener noreferrer" hidden>Ver lista de regalos</a>
+      </section>
+    </main>
+
+    <footer id="nota-muestra" hidden>
+      Vista de muestra · Fecha y horarios de ejemplo.
+    </footer>
+  </div>
+
+  <script>
+    (() => {
+      const entrada = document.getElementById("entrada-xv");
+      const detalle = document.getElementById("invitacion");
+      const abrir = document.getElementById("abrir-xv");
+      const cerrar = document.getElementById("cerrar-xv");
+      const musica = document.getElementById("audio");
+      const aviso = document.getElementById("aviso-audio");
+      let espera;
+
+      function mostrar(abierta) {
+        clearTimeout(espera);
+        entrada.classList.remove("abriendo");
+        entrada.hidden = abierta;
+        detalle.hidden = !abierta;
+
+        if (!abierta) musica.pause();
+
+        window.scrollTo(0, 0);
+        const control = abierta ? cerrar : abrir;
+        control.focus({ preventScroll: true });
+      }
+
+      abrir.addEventListener("click", (evento) => {
+        if (evento.ctrlKey || evento.metaKey || evento.shiftKey || evento.altKey) return;
+
+        evento.preventDefault();
+        if (entrada.classList.contains("abriendo")) return;
+
+        // Reproducir en el mismo toque que abre el sobre, antes de la animación.
+        aviso.textContent = "";
+        musica.play().catch((error) => {
+          if (error.name === "AbortError") return;
+
+          aviso.textContent = error.name === "NotAllowedError"
+            ? "Toca ▶ para escuchar mi canción."
+            : "No se pudo cargar la canción.";
+        });
+
+        entrada.classList.add("abriendo");
+
+        const reducirMovimiento = matchMedia("(prefers-reduced-motion: reduce)").matches;
+        const demora = reducirMovimiento ? 0 : 1850;
+
+        espera = setTimeout(() => {
+          history.pushState({ desdeSobreXV: true }, "", "#invitacion");
+          mostrar(true);
+        }, demora);
+      });
+
+      cerrar.addEventListener("click", () => {
+        if (history.state?.desdeSobreXV) {
+          history.back();
+        } else {
+          history.replaceState(null, "", location.href.split("#")[0]);
+          mostrar(false);
+        }
+      });
+
+      window.addEventListener("hashchange", () => {
+        mostrar(location.hash === "#invitacion");
+      });
+
+      window.addEventListener("pagehide", () => {
+        clearTimeout(espera);
+        entrada.classList.remove("abriendo");
+        musica.pause();
+      });
+
+      document.addEventListener("DOMContentLoaded", () => {
+        if (typeof datos !== "undefined" && datos.nombre) {
+          document.getElementById("nombre-sobre").textContent = datos.nombre;
+        }
+        if (location.hash === "#invitacion") mostrar(true);
+      });
+    })();
+  </script>
+</body>
+</html>
